@@ -19,8 +19,8 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-if [ "$EUID" -eq 0 ]; then
-    echo "Do not run this script with sudo. Exiting..."
+if [ "$SIM_MODE" = false ] && [ "$EUID" -eq 0 ]; then
+    echo "Do not run this script with sudo (non-sim mode). Exiting..."
     sleep 10
     exit 1
 fi
