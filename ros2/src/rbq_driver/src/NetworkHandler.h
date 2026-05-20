@@ -18,6 +18,7 @@ public:
 
     void sendTCP(const QByteArray &msg);
     void sendUDP(const QByteArray &msg);
+    void sendUDP_FIRE_FIGHT(const QByteArray &msg);
     int motionFeedbackFrequency() const { return m_motionFeedbackFrequency; }
     void setMotionFeedbackFrequency(const int &newFrequency = 1);
 

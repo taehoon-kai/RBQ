@@ -42,6 +42,7 @@ static Timer cmdHighLevelTimer;
 #include <std_msgs/msg/int8.hpp>
 #include <std_msgs/msg/int8_multi_array.hpp>
 #include <std_msgs/msg/float32_multi_array.hpp>
+#include <std_msgs/msg/float64_multi_array.hpp>
 #include <sensor_msgs/msg/joy.hpp>
 #include <rbq_msgs/msg/high_level_command.hpp>
 
@@ -119,7 +120,10 @@ public:
         
         m_sub_docking = this->create_subscription<std_msgs::msg::Bool>(
             "rbq/motion/docking", 10, std::bind(&Subscriber::callback_docking, this, _1));
-            
+
+        m_sub_additionalPayloadParams = this->create_subscription<std_msgs::msg::Float64MultiArray>(
+            "rbq/motion/additional_payload_params", 10, std::bind(&Subscriber::callback_additionalPayloadParams, this, _1));
+
     }
 
 private:
@@ -262,6 +266,22 @@ private:
     void callback_docking(const std_msgs::msg::Bool::SharedPtr _docking) const {
         if (_docking->data) {
             m_robotApiHandler->docking();
+        }
+    }
+
+    rclcpp::Subscription<std_msgs::msg::Float64MultiArray>::SharedPtr m_sub_additionalPayloadParams;
+    void callback_additionalPayloadParams(const std_msgs::msg::Float64MultiArray::SharedPtr _params) const {
+        if (_params->data.size() != 4) {
+            RCLCPP_WARN(this->get_logger(),
+                "additional_payload_params: expected 4 floats, got %zu", _params->data.size());
+            return;
+        }
+        if (m_robotApiHandler != nullptr) {
+            m_robotApiHandler->setAdditionalPayloadParams(
+                static_cast<float>(_params->data[0]),
+                static_cast<float>(_params->data[1]),
+                static_cast<float>(_params->data[2]),
+                static_cast<float>(_params->data[3]));
         }
     }
 

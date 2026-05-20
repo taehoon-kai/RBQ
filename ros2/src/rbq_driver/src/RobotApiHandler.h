@@ -156,6 +156,8 @@ public:
 
     void setPanTiltZoom(const float &_pan, const float &_tilt, const float &_zoom);
 
+    void setAdditionalPayloadParams(const float &_p0, const float &_p1, const float &_p2, const float &_p3);
+
     void docking();
 private:
     void setUserCommand(const USER_COMMAND &usrCmd);

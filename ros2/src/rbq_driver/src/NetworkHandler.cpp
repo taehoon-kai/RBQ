@@ -13,6 +13,7 @@ QHostAddress hostAddress;
 
 QTcpSocket *tcpSocket = nullptr;
 QUdpSocket *udpSocket = nullptr;
+QUdpSocket *udpSocket_FIRE_FIGHT = nullptr;
 QTimer *timer = nullptr;
 QTimer *autoConnector = nullptr;
 
@@ -62,6 +63,10 @@ void NetworkHandler::connect()
     udpSocket = new QUdpSocket(this);
     udpSocket->connectToHost(hostAddress, PORT_ROBOT_MOTION_UDP, QAbstractSocket::ReadWrite);
     QObject::connect(udpSocket, &QUdpSocket::readyRead, this, &NetworkHandler::readSocketMotionDatagram);
+
+    udpSocket_FIRE_FIGHT = new QUdpSocket(this);
+    udpSocket_FIRE_FIGHT->connectToHost(hostAddress, PORT_ROBOT_MOTION_UDP_FIRE_FIGHT, QAbstractSocket::WriteOnly);
+
     setMotionFeedbackFrequency(m_motionFeedbackFrequency);
 }
 
@@ -80,6 +85,12 @@ void NetworkHandler::disconnect()
         }
         udpSocket->deleteLater(); udpSocket = nullptr;
     }
+    if(nullptr != udpSocket_FIRE_FIGHT) {
+        if(udpSocket_FIRE_FIGHT->isOpen()) {
+            udpSocket_FIRE_FIGHT->close();
+        }
+        udpSocket_FIRE_FIGHT->deleteLater(); udpSocket_FIRE_FIGHT = nullptr;
+    }
 }
 
 void NetworkHandler::sendTCP(const QByteArray &msg)
@@ -94,6 +105,15 @@ void NetworkHandler::sendUDP(const QByteArray &msg)
     // Q_EMIT sendUdpData(msg);
 
     _sendUdpData(msg);
+}
+
+void NetworkHandler::sendUDP_FIRE_FIGHT(const QByteArray &msg)
+{
+    if(udpSocket_FIRE_FIGHT == nullptr) {
+        return;
+    }
+    udpSocket_FIRE_FIGHT->write(msg);
+    udpSocket_FIRE_FIGHT->waitForBytesWritten(100);
 }
 
 void NetworkHandler::setMotionFeedbackFrequency(const int &newFrequency)

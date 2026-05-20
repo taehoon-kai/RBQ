@@ -23,6 +23,9 @@ set(ROS2_IDL_FILES
     ${IDL_SOURCE_DIR}/ros2/Bool_.idl
     ${IDL_SOURCE_DIR}/ros2/Char_.idl
     ${IDL_SOURCE_DIR}/ros2/Float_.idl
+    ${IDL_SOURCE_DIR}/ros2/MultiArrayDimension_.idl
+    ${IDL_SOURCE_DIR}/ros2/MultiArrayLayout_.idl
+    ${IDL_SOURCE_DIR}/ros2/Float64MultiArray_.idl
     ${IDL_SOURCE_DIR}/ros2/Int8_.idl
     ${IDL_SOURCE_DIR}/ros2/String_.idl
     ${IDL_SOURCE_DIR}/ros2/Time_.idl

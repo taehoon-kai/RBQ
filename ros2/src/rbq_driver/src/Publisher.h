@@ -317,33 +317,34 @@ private:
         m_comm_connected->publish(comm_msg);
     }
 
-     void publishFootStates()
-     {
-         RBQ_SDK::Motion::RobotState_t* robotState = m_robotApiHandler->robotState();
-         if(robotState == nullptr) {
-             return;
-         }
-         
-         rbq_msgs::msg::FootStates footStates_msg;
-         footStates_msg.header.stamp = this->get_clock()->now();
-         footStates_msg.header.frame_id = "body";
-         
-         RBQ_SDK::Motion::LegStateArray_t* legStateArray_ = m_robotApiHandler->legStateArray();
-         if(legStateArray_ != nullptr) {
-             for(int i = 0; i < 4; i++) {
-                 geometry_msgs::msg::Point pos, vel;
-                 pos.x = legStateArray_->leg_states[i].foot_position_rt_body.at(0);
-                 pos.y = legStateArray_->leg_states[i].foot_position_rt_body.at(1);
-                 pos.z = legStateArray_->leg_states[i].foot_position_rt_body.at(2);
-                 vel.x = legStateArray_->leg_states[i].foot_velocity_rt_body.at(0);
-                 vel.y = legStateArray_->leg_states[i].foot_velocity_rt_body.at(1);
-                 vel.z = legStateArray_->leg_states[i].foot_velocity_rt_body.at(2);
-                 
-                 footStates_msg.foot_position_rt_body.push_back(pos);
-                 footStates_msg.foot_velocity_rt_body.push_back(vel);
-                 footStates_msg.contact.push_back(legStateArray_->leg_states[i].contact);
-             }
-         }
-         m_publisher_footStates->publish(footStates_msg);
-     }
+    void publishFootStates()
+    {
+        RBQ_SDK::Motion::RobotState_t* robotState = m_robotApiHandler->robotState();
+        if(robotState == nullptr) {
+            return;
+        }
+        
+        rbq_msgs::msg::FootStates footStates_msg;
+        footStates_msg.header.stamp = this->get_clock()->now();
+        footStates_msg.header.frame_id = "body";
+        
+        RBQ_SDK::Motion::LegStateArray_t* legStateArray_ = m_robotApiHandler->legStateArray();
+        if(legStateArray_ != nullptr) {
+            for(int i = 0; i < 4; i++) {
+                geometry_msgs::msg::Point pos, vel;
+                pos.x = legStateArray_->leg_states[i].foot_position_rt_body.at(0);
+                pos.y = legStateArray_->leg_states[i].foot_position_rt_body.at(1);
+                pos.z = legStateArray_->leg_states[i].foot_position_rt_body.at(2);
+                vel.x = legStateArray_->leg_states[i].foot_velocity_rt_body.at(0);
+                vel.y = legStateArray_->leg_states[i].foot_velocity_rt_body.at(1);
+                vel.z = legStateArray_->leg_states[i].foot_velocity_rt_body.at(2);
+                
+                footStates_msg.foot_position_rt_body.push_back(pos);
+                footStates_msg.foot_velocity_rt_body.push_back(vel);
+                footStates_msg.contact.push_back(legStateArray_->leg_states[i].contact);
+                footStates_msg.force.push_back(legStateArray_->leg_states[i].foot_force);
+            }
+        }
+        m_publisher_footStates->publish(footStates_msg);
+    }
 };

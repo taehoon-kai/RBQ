@@ -33,6 +33,7 @@ constexpr unsigned short PORT_ROBOT_MOTION_GAMEPAD_EXT_UDP  = 28224;
 
 constexpr unsigned short PORT_ROBOT_MOTION_UDP              = 56781;
 constexpr unsigned short PORT_ROBOT_MOTION_TCP              = 56782;
+constexpr unsigned short PORT_ROBOT_MOTION_UDP_FIRE_FIGHT   = 56783;
 
 constexpr unsigned short PORT_ROBOT_VISION_UDP              = 56791;
 constexpr unsigned short PORT_ROBOT_VISION_TCP              = 56792;
@@ -760,6 +761,12 @@ enum RequestId_e {
     // ptz related requests end here !!!
     REQ_ID_PTZ_LAST_REQUEST                 = 12999,
 };
+
+namespace Additional {
+struct AdditionalPayloadParams_t {
+    float data[4] = {0, 0, 0, 0};
+};
+} // namespace Additional
 
 } // namespace RBQ_SDK
 

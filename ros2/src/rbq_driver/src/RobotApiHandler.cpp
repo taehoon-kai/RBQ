@@ -696,3 +696,18 @@ void RobotApiHandler::docking()
     setUserCommand(cmd);
 }
 
+void RobotApiHandler::setAdditionalPayloadParams(const float &_p0, const float &_p1, const float &_p2, const float &_p3)
+{
+    if (network == nullptr) {
+        qDebug() << "RobotApiHandler::setAdditionalPayloadParams() failed network is down";
+        return;
+    }
+    RBQ_SDK::Additional::AdditionalPayloadParams_t params_;
+    params_.data[0] = _p0;
+    params_.data[1] = _p1;
+    params_.data[2] = _p2;
+    params_.data[3] = _p3;
+    QByteArray sendData = QByteArray::fromRawData((const char *)&params_, sizeof(params_));
+    network->sendUDP_FIRE_FIGHT(sendData);
+}
+
