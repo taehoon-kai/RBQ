@@ -102,8 +102,11 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
 <tr class="memdesc:gad4bf73382715513d1a0e4b81ebb9e0dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables posture control in standing mode.  <a href="group__MotionAPI.html#gad4bf73382715513d1a0e4b81ebb9e0dc">More...</a><br /></td></tr>
 <tr class="separator:gad4bf73382715513d1a0e4b81ebb9e0dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9314e494d5231fa40985530563098490"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__MotionAPI.html#ga9314e494d5231fa40985530563098490">RBQ_API::Motion::docking</a> ()</td></tr>
-<tr class="memdesc:ga9314e494d5231fa40985530563098490"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initiates automatic docking sequence near the charging station.  <a href="group__MotionAPI.html#ga9314e494d5231fa40985530563098490">More...</a><br /></td></tr>
+<tr class="memdesc:ga9314e494d5231fa40985530563098490"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initiates automatic docking sequence (default wave + blind).  <a href="group__MotionAPI.html#ga9314e494d5231fa40985530563098490">More...</a><br /></td></tr>
 <tr class="separator:ga9314e494d5231fa40985530563098490"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae191e524ac3e1630eb18a7562cfc3f31"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__MotionAPI.html#gae191e524ac3e1630eb18a7562cfc3f31">RBQ_API::Motion::dockingMode</a> (int walk_mode, int vision_mode)</td></tr>
+<tr class="memdesc:gae191e524ac3e1630eb18a7562cfc3f31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initiates docking with walk/vision mode (QuadWalk <code>USER_PARA_INT[1],[2]</code>).  <a href="group__MotionAPI.html#gae191e524ac3e1630eb18a7562cfc3f31">More...</a><br /></td></tr>
+<tr class="separator:gae191e524ac3e1630eb18a7562cfc3f31"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga27c2a9379c67ee7448a7e022a8d490ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__MotionAPI.html#ga27c2a9379c67ee7448a7e022a8d490ea">RBQ_API::Motion::eStop</a> ()</td></tr>
 <tr class="memdesc:ga27c2a9379c67ee7448a7e022a8d490ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immediately stops the robot by disabling control and applying high damping to all joints.  <a href="group__MotionAPI.html#ga27c2a9379c67ee7448a7e022a8d490ea">More...</a><br /></td></tr>
 <tr class="separator:ga27c2a9379c67ee7448a7e022a8d490ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -186,8 +189,45 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
       </table>
 </div><div class="memdoc">
 
-<p>Initiates automatic docking sequence near the charging station. </p>
-<p>Starts an automatic docking sequence. The robot must be positioned so that its rear camera can detect the charging station's marker. </p>
+<p>Initiates automatic docking sequence (default wave + blind). </p>
+<p>Same as legacy behavior: <code>USER_PARA_INT[1]=0</code>, <code>USER_PARA_INT[2]=0</code>. For trot/vision options use <a class="el" href="group__MotionAPI.html#gae191e524ac3e1630eb18a7562cfc3f31">dockingMode()</a>. </p>
+
+</div>
+</div>
+<a id="gae191e524ac3e1630eb18a7562cfc3f31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae191e524ac3e1630eb18a7562cfc3f31">&#9670;&nbsp;</a></span>dockingMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void RBQ_API::Motion::dockingMode </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>walk_mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>vision_mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initiates docking with walk/vision mode (QuadWalk <code>USER_PARA_INT[1],[2]</code>). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">walk_mode</td><td>0 = wave, non-zero = trot / stair-style. </td></tr>
+    <tr><td class="paramname">vision_mode</td><td>0 = blind, non-zero = vision height feedback. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

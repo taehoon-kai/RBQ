@@ -159,6 +159,8 @@ public:
     void setAdditionalPayloadParams(const float &_p0, const float &_p1, const float &_p2, const float &_p3);
 
     void docking();
+
+    void dockingMode(int walk_mode, int vision_mode);
 private:
     void setUserCommand(const USER_COMMAND &usrCmd);
 

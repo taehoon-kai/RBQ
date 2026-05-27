@@ -76,6 +76,8 @@ static inline bool isMotionPC()
 #include "VisionSubscriber.h"
 
 bool IS_SIM = false;
+/** If true, only VisionSubscriber runs (no motion TCP / rbq_cmd_subscriber). */
+bool VISION_CLIENT_ONLY = false;
 
 void spin(const rclcpp::Node::SharedPtr &_node) {
     rclcpp::spin(_node);
@@ -90,6 +92,9 @@ int main(int argc, char * argv[])
         QString arg = argv[i];
         if (arg == "-s") {
             IS_SIM = true;
+        }
+        if (arg == "--vision-client-only") {
+            VISION_CLIENT_ONLY = true;
         }
     }
     if (IS_SIM) {
@@ -126,7 +131,9 @@ int main(int argc, char * argv[])
 
     rclcpp::init(argc, argv);
 
-    if (IS_SIM || isMotionPC()) {
+    // Default: motion bridge + state publisher + command subscriber (works from developer PC to real robot).
+    // Pass --vision-client-only to restore the old "VisionSubscriber only" mode on non-motion machines.
+    if (!VISION_CLIENT_ONLY) {
         std::cout << "Starting RobotApiHandler, Publisher, Subscriber, VisionPublisher" << std::endl;
         apiHandler = std::make_shared<RobotApiHandler>(host, 200);
         rclcpp::Node::SharedPtr publisher = std::make_shared<Publisher>(apiHandler, 5ms);
@@ -144,8 +151,8 @@ int main(int argc, char * argv[])
         if (thread_publisher.joinable()) thread_publisher.join();
         if (thread_subscriber.joinable()) thread_subscriber.join();
         if (thread_vision_publisher.joinable()) thread_vision_publisher.join();
-    } else if (!isMotionPC()) {
-        std::cout << "Starting VisionSubscriber only" << std::endl;
+    } else {
+        std::cout << "Starting VisionSubscriber only (--vision-client-only)" << std::endl;
         rclcpp::Node::SharedPtr vision_subscriber = std::make_shared<VisionSubscriber>(20ms);
         thread_vision_subscriber = std::thread(spin, vision_subscriber);
         while(rclcpp::ok()) {

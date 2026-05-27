@@ -32,7 +32,7 @@ sleep 5
 gnome-terminal --tab --title="PTP" -- bash -i -c "cd $path && bash scripts/start_ptp_master.bash"
 
 sleep 5
-gnome-terminal --tab --title="Motion" -- bash -i -c "cd $path && bash scripts/start_motion.bash ${IFACE_ARGS[@]}"
+gnome-terminal --tab --title="Motion" --working-directory="$path" -- bash -i -c 'bash scripts/start_motion.bash "$@"' bash "${IFACE_ARGS[@]}"
 
 sleep 5
 gnome-terminal --tab --title="mediamtx" -- bash -i -c "cd $path && bash scripts/start_mediamtx.bash"

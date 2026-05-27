@@ -107,8 +107,8 @@ void RobotApiHandler::setUserCommand(const USER_COMMAND &usrCmd)
 {
     qDebug() << "RobotApiHandler::setUserCommand()";
     if (network != nullptr) {
-        QByteArray sendData = QByteArray::fromRawData((const char *) (&usrCmd),
-                                                      sizeof(USER_COMMAND));
+        // Deep copy: fromRawData keeps a pointer that must outlive the QByteArray write path.
+        QByteArray sendData(reinterpret_cast<const char *>(&usrCmd), static_cast<int>(sizeof(USER_COMMAND)));
         network->sendTCP(sendData);
     } else {
         qDebug() << "RobotApiHandler::setUserCommand() failed network is down";
@@ -689,10 +689,21 @@ void RobotApiHandler::setPanTiltZoom(const float &_pan, const float &_tilt, cons
 
 void RobotApiHandler::docking()
 {
-    qDebug() << "RobotApiHandler::docking()";
+    dockingMode(0, 0);
+}
+
+void RobotApiHandler::dockingMode(int walk_mode, int vision_mode)
+{
+    qDebug() << "RobotApiHandler::dockingMode() walk_mode:" << walk_mode << " vision_mode:" << vision_mode;
     USER_COMMAND cmd;
     cmd.COMMAND_TARGET = FindProgramNumberByName("QuadWalk");
+    if (cmd.COMMAND_TARGET < 0) {
+        qWarning() << "RobotApiHandler::dockingMode() FindProgramNumberByName(QuadWalk) failed";
+        return;
+    }
     cmd.USER_COMMAND = QuadWalk_DOCKING_SEQUENCE_START;
+    cmd.USER_PARA_INT[1] = (walk_mode != 0) ? 1 : 0;
+    cmd.USER_PARA_INT[2] = (vision_mode != 0) ? 1 : 0;
     setUserCommand(cmd);
 }
 

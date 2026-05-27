@@ -121,6 +121,9 @@ public:
         m_sub_docking = this->create_subscription<std_msgs::msg::Bool>(
             "rbq/motion/docking", 10, std::bind(&Subscriber::callback_docking, this, _1));
 
+        // data[0] -> USER_PARA_INT[1] walk: 0 wave, 1 trot | data[1] -> USER_PARA_INT[2] vision: 0 blind, 1 on
+        m_sub_docking_mode = this->create_subscription<std_msgs::msg::Int8MultiArray>(
+            "rbq/motion/docking_mode", 10, std::bind(&Subscriber::callback_docking_mode, this, _1));
         m_sub_additionalPayloadParams = this->create_subscription<std_msgs::msg::Float64MultiArray>(
             "rbq/motion/additional_payload_params", 10, std::bind(&Subscriber::callback_additionalPayloadParams, this, _1));
 
@@ -266,7 +269,19 @@ private:
     void callback_docking(const std_msgs::msg::Bool::SharedPtr _docking) const {
         if (_docking->data) {
             m_robotApiHandler->docking();
+        } else {
+            RCLCPP_WARN_ONCE(
+                this->get_logger(),
+                "rbq/motion/docking: data=false is ignored (publish data: true to start docking)");
         }
+    }
+
+    rclcpp::Subscription<std_msgs::msg::Int8MultiArray>::SharedPtr m_sub_docking_mode;
+    void callback_docking_mode(const std_msgs::msg::Int8MultiArray::SharedPtr msg) const {
+        if (msg->data.size() < 2) {
+            return;
+        }
+        m_robotApiHandler->dockingMode(static_cast<int>(msg->data[0]), static_cast<int>(msg->data[1]));
     }
 
     rclcpp::Subscription<std_msgs::msg::Float64MultiArray>::SharedPtr m_sub_additionalPayloadParams;
