@@ -78,3 +78,7 @@ cyclonedds.xml
 examples/bin
 assets
 
+# ROS 2 빌드 결과물 제외
+ros2/build/
+ros2/install/
+ros2/log/
